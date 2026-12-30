@@ -1,0 +1,22 @@
+#touch6{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;touch-action:none}
+#touch6 button,#stick6{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#stick6{position:absolute;left:max(18px,env(safe-area-inset-left));top:36%;width:112px;height:112px;border:1px solid #b9d5ee66;border-radius:50%;background:#14253863;display:grid;place-items:center}
+#stick6 span{width:42px;height:42px;border-radius:50%;background:#a9c8e67a;border:1px solid #d7eaff99;pointer-events:none}
+.touchSide,.touchTop{position:absolute;display:flex;gap:8px}
+.touchSide{right:max(16px,env(safe-area-inset-right));top:35%;flex-direction:column}
+.touchTop{left:50%;top:23%;transform:translateX(-50%)}
+#touch6 button{border:1px solid #adcae27d;background:#0c1727b8;border-radius:12px;min-width:45px;min-height:44px;padding:8px;color:#e9f5ff;font:600 15px system-ui}
+#touch6 button.held{background:#456783d9}
+#touch6.hiddenHud6 :is(#stick6,.touchSide,#zoomIn6,#zoomOut6){display:none}
+#touch6.hiddenHud6 .touchTop{top:12px;right:12px;left:auto;transform:none}
+@media(pointer:coarse),(hover:none){
+ body.sim:has(#overlay[hidden]) #touch6{display:block}
+ #space{touch-action:none}
+}
+@media(max-height:550px){
+ #stick6{width:86px;height:86px;top:34%}
+ #stick6 span{width:34px;height:34px}
+ .touchSide{top:29%;gap:5px}
+ #touch6 button{min-height:38px;min-width:40px;padding:6px}
+ .touchTop{top:13%}
+}
