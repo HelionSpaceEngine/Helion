@@ -5,7 +5,7 @@
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.hidden=false});
  install.onclick=async()=>{if(prompt){await prompt.prompt();prompt=null;install.hidden=true}};
  if(!('serviceWorker' in navigator)){status.textContent='Offline installation unavailable';check.hidden=true;return}
- function ready(){status.textContent=navigator.onLine?'v7.0 online':'Playing offline'}
+ function ready(){status.textContent=navigator.onLine?'v7.0.1 online':'Playing offline'}
  function waiting(){apply.hidden=false;status.textContent='Update ready'}
  function warm(){navigator.serviceWorker.controller?.postMessage('warm')}
  apply.onclick=()=>{if(reg?.waiting){status.textContent='Applying update';reg.waiting.postMessage('apply')}};

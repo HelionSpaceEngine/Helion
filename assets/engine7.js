@@ -1524,7 +1524,7 @@ addEventListener('pointermove',e=>{
  }
 });
 canvas.onpointerup=e=>{
- if(!drag)return;let tap=drag.dist<6&&!drag.secondary;drag=null;
+ if(!drag||drag.id!==e.pointerId)return;let tap=drag.dist<6&&!drag.secondary;drag=null;
  if(tap){let k=pick(e.clientX,e.clientY);if(k){$('hover').hidden=true;go(k)}}
 };
 canvas.onpointercancel=()=>drag=null;
@@ -2300,7 +2300,11 @@ function mobile6(){
   pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pinching&&pts.size>=2){let [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last>0&&d>0)zoom((last-d)*3);last=d;drag=null;e.stopImmediatePropagation()}
  },true);
- function end(e){pts.delete(e.pointerId);if(pts.size<2){pinching=false;last=0;drag=null}}
+ function end(e){
+  // This runs before canvas.onpointerup. Leave single taps for the picker.
+  if(!pts.delete(e.pointerId)||!pinching||pts.size>=2)return;
+  pinching=false;last=0;drag=null
+ }
  window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);
  window.addEventListener('blur',()=>{touch6.axes=[0,0,0];touch6.boost=false;pts.clear();pid=null;stick.firstChild.style.transform=''})
 }

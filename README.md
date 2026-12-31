@@ -1,10 +1,10 @@
-# HELION Space Engine v7.0
+# HELION Space Engine v7.0.1
 
-[▶ Play HELION v7.0](https://helionspaceengine.github.io/Helion/) · [Patch notes](https://helionspaceengine.github.io/Helion/updates/)
+[▶ Play HELION v7.0.1](https://helionspaceengine.github.io/Helion/) · [Patch notes](https://helionspaceengine.github.io/Helion/updates/)
 
 ## Update or install
 
-Open the game link above in your browser. The home screen should say **v7.0**. Select **Check for updates**, then **Update and restart** when offered. Keep the app online while the update downloads.
+Open the game link above in your browser. The home screen should say **v7.0.1**. Select **Check for updates**, then **Update and restart** when offered. Keep the app online while the update downloads.
 
 The repository was renamed. Apps installed from the former aabdulhadirizwan12-hub.github.io address cannot update across to the new address. Open the new game link and use your browser's Install app or Add to Home Screen option. Keep the old app if it contains saved locations. Browser storage is tied to the original address, so those saves do not automatically transfer.
 
